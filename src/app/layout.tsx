@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Kevin Liu",
-      url: "https://github.com/Kevin-Liu-01",
+      url: "https://www.kevinliu.studio",
     },
   ],
   generator: "Next.js",
@@ -174,6 +174,28 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
+// The game's author: the same Person (by @id) as on www.kevinliu.studio, so search engines read one author across
+// Kevin's sites.
+const KEVIN = {
+  "@type": "Person",
+  "@id": "https://www.kevinliu.studio/#kevin",
+  name: "Kevin Liu",
+  url: "https://www.kevinliu.studio",
+  sameAs: [
+    "https://github.com/Kevin-Liu-01",
+    "https://x.com/kevskgs",
+    "https://www.linkedin.com/in/kevin-liu-princeton",
+  ],
+};
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Paw Point Clicker",
+  url: "https://pawpointclicker.vercel.app",
+  author: KEVIN,
+  creator: KEVIN,
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({
   children,
   session,
@@ -185,6 +207,10 @@ export default function RootLayout({
     // className={roboto.className}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON_LD }}
+        />
         <Theme>
           <SessionProvider session={session}>{children}</SessionProvider>
         </Theme>

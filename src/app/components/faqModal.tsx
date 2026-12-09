@@ -55,7 +55,8 @@ export default function FAQModal(props: {
                 features coming soon.
               </li> */}
               <li>
-                <strong>Who made this game?</strong> Kevin Liu '28.
+                <strong>Who made this game?</strong>{" "}
+                <a href="https://www.kevinliu.studio">Kevin Liu</a> '28.
               </li>
               <li>
                 <strong>Is this affiliated with Princeton?</strong> No, just for
